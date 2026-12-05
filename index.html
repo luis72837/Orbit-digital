@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBIT DIGITAL | Tienda de Servicios & Productos Digitales</title>
+  <style>
+    :root {
+      --bg-primary: #07090e;
+      --bg-secondary: #0f141f;
+      --bg-card: #141b29;
+      --accent: #00d4ff;
+      --accent-glow: rgba(0, 212, 255, 0.35);
+      --accent-secondary: #7b2cbf;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 100px;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 9, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .currency-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .currency-toggle:active {
+      transform: scale(0.96);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 20px 26px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(0, 212, 255, 0.14), transparent 70%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    /* Rate Bar */
+    .rate-bar {
+      max-width: 960px;
+      margin: 0 auto 18px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rate-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rate-box input {
+      width: 78px;
+      background: var(--bg-primary);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 20px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #05080f;
+      border-color: var(--accent);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    /* Product Grid */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .price small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #00d4ff, #0088cc);
+      color: #05080f;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-add:active {
+      transform: scale(0.95);
+      opacity: 0.85;
+    }
+
+    .btn-add.added {
+      background: var(--success);
+      color: #04130d;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      background: #0f172a;
+      border: 1px solid var(--success);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      z-index: 400;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 560px;
+      background: #111827;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 15px var(--accent-glow);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 200;
+      gap: 10px;
+    }
+
+    .cart-bar.visible {
+      display: flex;
+    }
+
+    .cart-info span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cart-info strong {
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .btn-checkout {
+      background: var(--success);
+      color: #04130d;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 300;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--accent);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px 20px 0 0;
+      padding: 22px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .qty-btn {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-item {
+      color: var(--danger);
+      background: none;
+      border: none;
+      font-weight: 700;
+      margin-left: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .summary-totals {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-totals div span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .summary-totals div strong {
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--danger);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-top: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .btn-send {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      background: var(--success);
+      color: #04130d;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 40px;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="resetHome()">⚡ ORBIT <span>DIGITAL</span></div>
+    <div class="header-actions">
+      <button type="button" class="currency-toggle" id="currencyBtn" onclick="toggleCurrency()">
+        Ver en Bs.
+      </button>
+    </div>
+  </header>
+
+  <div class="toast" id="toastMsg">Producto agregado</div>
+
+  <section class="hero">
+    <div class="badge">Entrega Rápida • Pariaguán & Todo el País</div>
+    <h1>Soluciones Digitales, <span>Web & Gaming</span> en un solo lugar</h1>
+    <p>Impulsa tu negocio con tu propia tienda online, lleva tus videos al siguiente nivel o recarga tus juegos favoritos al instante.</p>
+    <button type="button" class="hero-cta" onclick="contactDirectWhatsApp()">
+      💬 Consulta directa por WhatsApp
+    </button>
+  </section>
+
+  <div class="rate-bar">
+    <div class="rate-box">
+      <span>Tasa del día (Bs/$):</span>
+      <input type="number" id="exchangeRate" value="65.00" step="0.01" min="0.01" oninput="handleRateChange()" onchange="handleRateChange()" />
+    </div>
+    <div class="rate-box">
+      <span>💳 Pago Móvil • Binance • Zinli</span>
+    </div>
+  </div>
+
+  <div class="filters" id="filterContainer">
+    <button type="button" class="filter-btn active" onclick="filterCategory('todos', this)">Todos</button>
+    <button type="button" class="filter-btn" onclick="filterCategory('web', this)">Web & Bots</button>
+    <button type="button" class="filter-btn" onclick="filterCategory('media', this)">Video & Diseño</button>
+    <button type="button" class="filter-btn" onclick="filterCategory('audio', this)">Beats & Audio</button>
+    <button type="button" class="filter-btn" onclick="filterCategory('gaming', this)">Recargas Gaming</button>
+  </div>
+
+  <main class="container">
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    ORBIT DIGITAL • Atención directa por WhatsApp (+58 416-3189866)
+  </footer>
+
+  <!-- Barra flotante del carrito -->
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-info">
+      <span id="cartCount">0 servicios seleccionados</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <button type="button" class="btn-checkout" onclick="openModal()">Ver Pedido →</button>
+  </div>
+
+  <!-- Modal de Confirmación -->
+  <div class="modal-overlay" id="checkoutModal" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Resumen de tu Pedido</h3>
+        <button type="button" class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+
+      <div class="summary-totals">
+        <div>
+          <span>Total a pagar</span>
+          <strong id="modalTotalDisplay">$0.00 / Bs. 0.00</strong>
+        </div>
+        <button type="button" class="btn-clear" onclick="clearCart()">Vaciar lista</button>
+      </div>
+
+      <div class="form-group">
+        <label for="clientName">Tu Nombre o Negocio</label>
+        <input type="text" id="clientName" placeholder="Ej: Carlos / Bodegón El Centro" />
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod">Método de Pago Preferido</label>
+        <select id="paymentMethod">
+          <option value="Pago Móvil (Bs)">Pago Móvil (Bs)</option>
+          <option value="Binance Pay / USDT">Binance Pay / USDT</option>
+          <option value="Zinli / Wally">Zinli / Wally</option>
+          <option value="Efectivo (Solo Pariaguán)">Efectivo (Solo Pariaguán)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="clientNote">Nota adicional (Ej: ID de jugador o idea de tu web)</label>
+        <input type="text" id="clientNote" placeholder="Opcional..." />
+      </div>
+
+      <button type="button" class="btn-send" onclick="sendOrderWhatsApp()">Enviar Pedido por WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // NÚMERO OFICIAL DE WHATSAPP (sin + ni espacios)
+    const WHATSAPP_NUMBER = "584163189866";
+
+    const products = [
+      {
+        id: 1,
+        category: "web",
+        tag: "Desarrollo Web",
+        title: "Catálogo Web + Pedidos WhatsApp",
+        desc: "Página web rápida, adaptada a celular, con carrito de compras y conversión automática a Bs.",
+        price: 25.00,
+        delivery: "Entrega: 2 a 3 días"
+      },
+      {
+        id: 2,
+        category: "web",
+        tag: "Automatización",
+        title: "Bot de Pedidos en Telegram",
+        desc: "Bot personalizado conectado a tu tienda o negocio para recibir pedidos organizados 24/7.",
+        price: 20.00,
+        delivery: "Entrega: 2 días"
+      },
+      {
+        id: 3,
+        category: "media",
+        tag: "Edición de Video",
+        title: "Pack 4 Reels / TikToks Dinámicos",
+        desc: "Edición profesional en 1080p/60fps con subtítulos animados, cortes rápidos y efectos de sonido.",
+        price: 12.00,
+        delivery: "Entrega: 48 horas"
+      },
+      {
+        id: 4,
+        category: "media",
+        tag: "Diseño Gráfico",
+        title: "Portada Urbana / Logo Minimalista",
+        desc: "Diseño en alta resolución estilo neón, futurista o comercial listo para redes y plataformas.",
+        price: 6.00,
+        delivery: "Entrega: 24 horas"
+      },
+      {
+        id: 5,
+        category: "audio",
+        tag: "Producción Musical",
+        title: "Beat Exclusivo / Licencia WAV",
+        desc: "Instrumental original de Trap, Rap o Dembow mezclada y lista para grabar tus voces.",
+        price: 15.00,
+        delivery: "Entrega inmediata"
+      },
+      {
+        id: 6,
+        category: "audio",
+        tag: "Ingeniería de Audio",
+        title: "Mezcla y Master de Voces",
+        desc: "Limpieza, afinación, compresión y efectos profesionales para tus grabaciones móviles.",
+        price: 10.00,
+        delivery: "Entrega: 24 horas"
+      },
+      {
+        id: 7,
+        category: "gaming",
+        tag: "Free Fire",
+        title: "Recarga 310 + 31 Diamantes",
+        desc: "Recarga directa por ID de jugador en menos de 10 minutos. 100% segura.",
+        price: 3.50,
+        delivery: "Entrega: 5-10 min"
+      },
+      {
+        id: 8,
+        category: "gaming",
+        tag: "Free Fire",
+        title: "Membresía Semanal",
+        desc: "Recibe diamantes diarios y beneficios exclusivos directo en tu cuenta por ID.",
+        price: 2.50,
+        delivery: "Entrega: 5-10 min"
+      }
+    ];
+
+    let cart = [];
+    let currentCategory = "todos";
+    let showInBs = false;
+    let toastTimer = null;
+
+    function getRate() {
+      const input = document.getElementById("exchangeRate");
+      const val = parseFloat(input.value);
+      return isNaN(val) || val <= 0 ? 65.00 : val;
+    }
+
+    function handleRateChange() {
+      renderProducts();
+      updateCartUI();
+      if (document.getElementById("checkoutModal").classList.contains("open")) {
+        renderModalItems();
+      }
+    }
+
+    function formatPrice(usd) {
+      if (showInBs) {
+        const bs = (usd * getRate()).toFixed(2);
+        return `Bs. ${bs}`;
+      }
+      return `$${usd.toFixed(2)}`;
+    }
+
+    function toggleCurrency() {
+      showInBs = !showInBs;
+      document.getElementById("currencyBtn").innerText = showInBs ? "Ver en USD ($)" : "Ver en Bs.";
+      renderProducts();
+      updateCartUI();
+      if (document.getElementById("checkoutModal").classList.contains("open")) {
+        renderModalItems();
+      }
+    }
+
+    function resetHome() {
+      currentCategory = "todos";
+      const btns = document.querySelectorAll(".filter-btn");
+      btns.forEach((b, idx) => {
+        b.classList.toggle("active", idx === 0);
+      });
+      renderProducts();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toastMsg");
+      toast.innerText = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = currentCategory === "todos"
+        ? products
+        : products.filter(p => p.category === currentCategory);
+
+      grid.innerHTML = filtered.map(p => {
+        const inCart = cart.find(item => item.id === p.id);
+        const btnLabel = inCart ? `+ Agregar (${inCart.qty})` : "+ Agregar";
+        const btnClass = inCart ? "btn-add added" : "btn-add";
+        return `
+          <div class="card">
+            <div>
+              <div class="card-tag">${p.tag}</div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+            </div>
+            <div class="card-footer">
+              <div class="price">
+                ${formatPrice(p.price)}
+                <small>${p.delivery}</small>
+              </div>
+              <button type="button" class="${btnClass}" onclick="addToCart(${p.id})">${btnLabel}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      renderProducts();
+      updateCartUI();
+      showToast(`✓ Agregado: ${product.title}`);
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderProducts();
+      updateCartUI();
+      renderModalItems();
+      if (cart.length === 0) closeModal();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderProducts();
+      updateCartUI();
+      renderModalItems();
+      if (cart.length === 0) closeModal();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderProducts();
+      updateCartUI();
+      closeModal();
+      showToast("Lista vaciada");
+    }
+
+    function getCartTotals() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalUsd = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const totalBs = totalUsd * getRate();
+      return { totalItems, totalUsd, totalBs };
+    }
+
+    function updateCartUI() {
+      const bar = document.getElementById("cartBar");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+
+      if (cart.length === 0) {
+        bar.classList.remove("visible");
+        return;
+      }
+
+      bar.classList.add("visible");
+      const { totalItems, totalUsd, totalBs } = getCartTotals();
+      countEl.innerText = `${totalItems} ${totalItems === 1 ? 'servicio' : 'servicios'} en tu lista`;
+      totalEl.innerText = showInBs
+        ? `Bs. ${totalBs.toFixed(2)} ($${totalUsd.toFixed(2)})`
+        : `$${totalUsd.toFixed(2)} (Bs. ${totalBs.toFixed(2)})`;
+    }
+
+    function openModal() {
+      if (cart.length === 0) return;
+      renderModalItems();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === "checkoutModal") {
+        closeModal();
+      }
+    }
+
+    function renderModalItems() {
+      const list = document.getElementById("cartItemsList");
+      const modalTotal = document.getElementById("modalTotalDisplay");
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div><strong>${item.title}</strong></div>
+            <small style="color: var(--text-muted);">${formatPrice(item.price)} c/u</small>
+          </div>
+          <div class="cart-item-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            <strong style="margin-left: 6px;">${formatPrice(item.price * item.qty)}</strong>
+            <button type="button" class="remove-item" onclick="removeFromCart(${idx})">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      const { totalUsd, totalBs } = getCartTotals();
+      modalTotal.innerText = `$${totalUsd.toFixed(2)} / Bs. ${totalBs.toFixed(2)}`;
+    }
+
+    function openWhatsAppUrl(text) {
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
+      const win = window.open(url, "_blank");
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
+    function contactDirectWhatsApp() {
+      const msg = "⚡ Hola ORBIT DIGITAL, vengo de tu tienda online y quiero hacer una consulta.";
+      openWhatsAppUrl(msg);
+    }
+
+    function sendOrderWhatsApp() {
+      const name = document.getElementById("clientName").value.trim() || "Cliente";
+      const payment = document.getElementById("paymentMethod").value;
+      const note = document.getElementById("clientNote").value.trim();
+
+      if (cart.length === 0) return;
+
+      const { totalUsd, totalBs } = getCartTotals();
+
+      let msg = `⚡ *NUEVO PEDIDO - ORBIT DIGITAL* ⚡
+
+`;
+      msg += `👤 *Cliente:* ${name}
+`;
+      msg += `💳 *Método de pago:* ${payment}
+
+`;
+      msg += `🛒 *Detalle del pedido:*
+`;
+
+      cart.forEach((item, i) => {
+        const subtotal = (item.price * item.qty).toFixed(2);
+        msg += `${i + 1}. ${item.title} (x${item.qty}) - $${subtotal}
+`;
+      });
+
+      msg += `
+💰 *Total USD:* $${totalUsd.toFixed(2)}
+`;
+      msg += `🇻🇪 *Total Bs (Tasa ${getRate().toFixed(2)}):* Bs. ${totalBs.toFixed(2)}
+`;
+
+      if (note) {
+        msg += `
+📝 *Nota:* ${note}`;
+      }
+
+      openWhatsAppUrl(msg);
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
